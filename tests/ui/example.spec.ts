@@ -7,7 +7,7 @@ test('C00000003 - Has title', async ({ page }) => {
   await expect(page).toHaveTitle(/Playwright/);
 });
 
-test('C00000004 - Checkget started link', async ({ page }) => {
+test('C00000004 - Check get started link', async ({ page }) => {
   await page.goto('https://playwright.dev/');
 
   // Click the get started link.
