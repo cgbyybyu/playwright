@@ -72,7 +72,8 @@ npx playwright test tests/api/getProduct/getProduct.spec.ts
 
 ## Linting
 
-Check the project for lint issues:
+Linting is a mandatory step in this codebase before pushing code. Run the
+linter and resolve all errors:
 
 ```powershell
 npm run lint
@@ -83,6 +84,24 @@ Apply available automatic fixes:
 ```powershell
 npm run lint:fix
 ```
+
+### Lint rules
+
+The lint configuration uses ESLint's recommended JavaScript rules, the
+recommended TypeScript rules, and the Playwright recommended rules for tests.
+Linted files must end with a newline; an additional blank line at the end is
+not required.
+
+Every test in `tests/**/*.ts` must have a title in this format:
+
+```text
+C00000002 - Adding items to the shopping cart
+```
+
+The ID must be `C` followed by eight digits, and each ID must be unique across
+the test files. The title must also include a non-empty description after the
+ID. The Playwright `expect-expect` rule warns when a test has no recognized
+assertion; `checkItem` and `checkTotal` are recognized assertion helpers.
 
 Run tests with the Playwright UI:
 

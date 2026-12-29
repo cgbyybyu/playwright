@@ -1,7 +1,7 @@
 import { test } from '@playwright/test';
 import { ProductsPage } from '../../pages/products.page';
 
-test('shopping cart', async ({ page }) => {
+test('C00000002 - Adding items to the shopping cart', async ({ page }) => {
   // Open the product catalog and select black heels.
   const productsPage = await new ProductsPage(page).open();
   const blackHeelsPage = await productsPage.selectItem('Black heels');
