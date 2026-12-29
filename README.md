@@ -45,8 +45,10 @@ overrides are documented under [Configuration](#configuration).
 
 ## Verify the setup
 
-Run the complete configured test suite (API tests, desktop Chromium/Firefox/
-WebKit tests, and mobile Chrome/Safari tests):
+Each UI spec is run as-is in every configured UI project: desktop Chromium,
+Firefox, and WebKit, plus the emulated Pixel 5 (Mobile Chrome) and iPhone 12
+(Mobile Safari). You do not need separate test files for desktop and mobile
+runs. Running the full suite includes the API project and all UI projects:
 
 ```text
 npx playwright test
