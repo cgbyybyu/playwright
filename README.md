@@ -4,68 +4,78 @@ This project contains browser-based UI tests and HTTP API tests built with [Play
 
 ## Prerequisites
 
+- Git
 - [Node.js](https://nodejs.org/) (LTS release recommended)
-- npm
+- npm (included with Node.js)
 
-## Installation
+## Checkout and setup
 
-Install the project dependencies:
+From a terminal, clone the repository and enter its folder. Replace the
+placeholders with the repository's Git URL and the folder created by the clone:
 
-```powershell
+```text
+git clone REPOSITORY_URL
+cd REPOSITORY_DIRECTORY
+```
+
+Install the exact dependencies recorded in the lockfile:
+
+```text
 npm ci
 ```
 
-Install the browsers used by Playwright:
+Install all browser engines used by the configured desktop and mobile
+projects. On Windows and macOS:
 
-```powershell
-npx playwright install
+```text
+npx playwright install chromium firefox webkit
 ```
 
-On Linux, install the browsers and their system dependencies with:
+On Linux, use this command to install the browsers and their required system
+dependencies:
 
-```powershell
-npx playwright install --with-deps
+```text
+npx playwright install --with-deps chromium firefox webkit
 ```
 
-Check the installed Playwright version:
+No environment variables are required for the default configuration. The API
+tests use the public DummyJSON endpoints, and UI tests navigate to external
+websites, so the computer needs network access to those services. API endpoint
+overrides are documented under [Configuration](#configuration).
 
-```powershell
-npx playwright --version
+## Verify the setup
+
+Run the complete configured test suite (API tests, desktop Chromium/Firefox/
+WebKit tests, and mobile Chrome/Safari tests):
+
+```text
+npx playwright test
+```
+
+To run only one project:
+
+```text
+npx playwright test --project=api
+npx playwright test --project=chromium
+npx playwright test --project=firefox
+npx playwright test --project=webkit
+npx playwright test --project="Mobile Chrome"
+npx playwright test --project="Mobile Safari"
 ```
 
 ## Updating Playwright
 
 Update the Playwright Test package:
 
-```powershell
+```text
 npm install -D @playwright/test@latest
 ```
 
 ## Running Tests
 
-Run the full test suite:
-
-```powershell
-npx playwright test
-```
-
-Run tests in a specific browser project:
-
-```powershell
-npx playwright test --project=chromium
-npx playwright test --project=firefox
-npx playwright test --project=webkit
-```
-
-Run API tests:
-
-```powershell
-npx playwright test --project=api
-```
-
 Run a specific test file:
 
-```powershell
+```text
 npx playwright test tests/ui/example.spec.ts
 npx playwright test tests/api/getProduct/getProduct.spec.ts
 ```
@@ -105,7 +115,7 @@ assertion; `checkItem` and `checkTotal` are recognized assertion helpers.
 
 Run tests with the Playwright UI:
 
-```powershell
+```text
 npx playwright test --ui
 ```
 
@@ -132,7 +142,12 @@ Failed test traces are also available in the HTML report when retries are enable
 
 ## Configuration
 
-The shared configuration is in `playwright.config.ts`. UI tests run in parallel across Chromium, Firefox, and WebKit. API tests run once in the `api` project without launching a browser.
+The shared configuration is in `playwright.config.ts`. The active projects are
+`api`, `chromium`, `firefox`, `webkit`, `Mobile Chrome`, and `Mobile Safari`.
+The mobile projects use Playwright's Pixel 5 and iPhone 12 device profiles.
+Tests can run in parallel in local and CI runs; the configuration does not cap
+the worker count. API tests run once without launching a browser, and browser
+projects exclude API specifications.
 
 API URLs are centralized in `config/apiUrls.ts`:
 
