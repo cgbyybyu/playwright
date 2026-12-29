@@ -1,5 +1,5 @@
 import { test } from '@playwright/test';
-import { ProductsPage } from '../pages/products.page';
+import { ProductsPage } from '../../pages/products.page';
 
 test('shopping cart', async ({ page }) => {
   // Open the product catalog and select black heels.
